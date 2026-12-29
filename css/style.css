@@ -77,3 +77,4 @@ body.menuopen .b,body.menuopen #js{display:none!important}
 #kv{position:fixed;left:0;top:0;width:100%;height:100%;display:none;pointer-events:none;box-sizing:border-box;padding-top:env(safe-area-inset-top);z-index:19}
 
 .mb.versus{text-align:center}
+.mb.center{text-align:center}

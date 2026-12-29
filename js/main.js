@@ -153,6 +153,7 @@ const MENUS={
     r.appendChild(mk('button','mb half','⚙ 설정',()=>openSettings(()=>showMenu('title'))));
     r.appendChild(mk('button','mb half','🎮 조작법',()=>showMenu('howto')));
     panelEl.appendChild(r);
+    if(DPRotate.can)panelEl.appendChild(mk('button','mb center','🔄 화면 회전',()=>DPRotate.toggle()));
     panelEl.appendChild(mk('div','foot','신입 시절 장기자랑 영상을 땅에 묻으러 가는 삽질 액션'));
   },
   howto(){
@@ -237,6 +238,7 @@ const MENUS={
     cycle('🕹 터치 이동','stick',['방향 버튼','조이스틱']);
     cycle('↔ 터치 버튼 크기','tscale',['작게','보통','크게']);
     cycle('👆 터치 버튼 표시','touch',['자동','항상']);
+    if(DPRotate.can)l.appendChild(mk('button','mb','🔄 화면 회전',()=>DPRotate.toggle()));
     if(document.documentElement.requestFullscreen){
       l.appendChild(mk('button','mb','⛶ 전체 화면',()=>{
         if(document.fullscreenElement){const r=document.exitFullscreen();if(r&&r.catch)r.catch(()=>{});}
