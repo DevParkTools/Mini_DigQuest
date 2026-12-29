@@ -150,7 +150,7 @@ const MENUS={
     panelEl.appendChild(mk('button','mb big','▶  시작하기',()=>showMenu('slots')));
     panelEl.appendChild(mk('button','mb versus','⚔ 온라인 대전',()=>Match.open()));
     const r=mk('div','row');
-    r.appendChild(mk('button','mb half','⚙ 설정',()=>openSettings(()=>showMenu('title'))));
+    r.appendChild(mk('button','mb half','⚙ 설정',()=>DPSettings.open()));
     r.appendChild(mk('button','mb half','🎮 조작법',()=>showMenu('howto')));
     panelEl.appendChild(r);
     if(DPRotate.can)panelEl.appendChild(mk('button','mb center','🔄 화면 회전',()=>DPRotate.toggle()));
@@ -204,54 +204,10 @@ const MENUS={
     focusHint=Math.min(q.unlocked,2);
     panelEl.appendChild(mk('button','mb','← 뒤로',()=>showMenu('slots')));
   },
-  settings(){
-    head('⚙ 설정');
-    const l=list();
-    const S=save.settings;
-    const slider=(label,key)=>{
-      const r=mk('div','row2');
-      const lab=mk('span','lab',label+' '+S[key]);
-      const inp=document.createElement('input');
-      inp.type='range';inp.min=0;inp.max=10;inp.step=1;inp.value=S[key];
-      inp.addEventListener('input',()=>{
-        S[key]=inp.value|0;
-        lab.textContent=label+' '+S[key];
-        applyVol();persist();
-        if(key==='sfx')sfx('coin');
-      });
-      r.appendChild(lab);r.appendChild(inp);l.appendChild(r);
-    };
-    const cycle=(label,key,opts)=>{
-      const b=mk('button','mb','',()=>{
-        S[key]=(S[key]+1)%opts.length;
-        persist();applyUi();
-        b.textContent=label+' :  '+opts[S[key]];
-      });
-      b.textContent=label+' :  '+opts[S[key]];
-      l.appendChild(b);
-    };
-    slider('🎵 배경음악','bgm');
-    slider('🔊 효과음','sfx');
-    cycle('⚔ 난이도','diff',['쉬움 (체력 +2)','보통','어려움 (체력 -1)']);
-    cycle('💥 화면 흔들림','shake',['끔','켬']);
-    cycle('📳 진동','vib',['끔','켬']);
-    cycle('🕹 터치 이동','stick',['방향 버튼','조이스틱']);
-    cycle('↔ 터치 버튼 크기','tscale',['작게','보통','크게']);
-    cycle('👆 터치 버튼 표시','touch',['자동','항상']);
-    if(DPRotate.can)l.appendChild(mk('button','mb','🔄 화면 회전',()=>DPRotate.toggle()));
-    if(document.documentElement.requestFullscreen){
-      l.appendChild(mk('button','mb','⛶ 전체 화면',()=>{
-        if(document.fullscreenElement){const r=document.exitFullscreen();if(r&&r.catch)r.catch(()=>{});}
-        else{const r=document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{});}
-      }));
-    }
-    l.appendChild(mk('div','help','⌨ 이동 ←→ / AD    점프 Z / Space\n⚔ 공격 X / J    ⬇ 공중에서 ↓+X 아래찍기\n✦ 유물 C    ⇄ 교체 V    ⏸ P / Esc    🔇 M\n👜 죽으면 골드 25%가 가방으로! 되찾으세요'));
-    panelEl.appendChild(mk('button','mb','← 뒤로',()=>{if(menuBack)menuBack();}));
-  },
   pause(){
     head('⏸ 일시정지');
     panelEl.appendChild(mk('button','mb big','▶ 계속하기',resumeGame));
-    panelEl.appendChild(mk('button','mb','⚙ 설정',()=>openSettings(()=>showMenu('pause'))));
+    panelEl.appendChild(mk('button','mb','⚙ 설정',()=>DPSettings.open()));
     panelEl.appendChild(mk('button','mb','⌂ 타이틀로',()=>{stopSong();enterTitle();}));
   },
   shop(){

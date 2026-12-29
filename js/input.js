@@ -19,11 +19,19 @@ function bindBtn(el){
     e.preventDefault();
     touchHeld[k]=false;
     el.classList.remove('on');
+    if(k==='left'||k==='right'){touchHeld.left=touchHeld.right=false;document.getElementById('bl').classList.remove('on');document.getElementById('br').classList.remove('on');}
   };
   el.addEventListener('pointerdown',on);
   el.addEventListener('pointerup',off);
   el.addEventListener('pointercancel',off);
   el.addEventListener('pointerleave',off);
+  if(k==='left'||k==='right')el.addEventListener('pointermove',e=>{
+    if(!touchHeld.left&&!touchHeld.right)return;
+    const l=document.getElementById('bl'),r=document.getElementById('br'),q=l.getBoundingClientRect(),w=r.getBoundingClientRect(),v=e.clientX<(q.right+w.left)/2?'left':'right';
+    if(touchHeld[v])return;
+    touchHeld.left=v==='left';touchHeld.right=v==='right';press[v]=true;
+    l.classList.toggle('on',v==='left');r.classList.toggle('on',v==='right');
+  });
   el.addEventListener('contextmenu',e=>e.preventDefault());
 }
 function menuKey(e){

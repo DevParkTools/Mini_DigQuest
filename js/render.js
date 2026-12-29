@@ -66,8 +66,7 @@ function resize(){
     if(180*W/H<320)nh=clamp(Math.ceil(320*H/W),180,240);
     s=Math.max(W/nw,H/nh);
   }
-  const dpr=window.devicePixelRatio||1;
-  const nk=Math.max(2,Math.min(por?5:4,Math.round(s*dpr)));
+  const nk=Math.max(2,Math.min(6,Math.round(s*DPQuality.ratio)));
   if(nw!==VW||nh!==VH||por!==portrait||cv.width!==nw*nk){
     portrait=por;VW=nw;VH=nh;K=nk;
     cv.width=VW*K;cv.height=VH*K;

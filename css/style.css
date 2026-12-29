@@ -78,3 +78,4 @@ body.menuopen .b,body.menuopen #js{display:none!important}
 
 .mb.versus{text-align:center}
 .mb.center{text-align:center}
+#ba,#bb,#bd,#bc{font-size:calc(var(--u)*.27)}

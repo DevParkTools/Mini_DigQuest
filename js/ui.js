@@ -156,7 +156,3 @@ function showMenu(name,arg){
   }
   focusHint=0;
 }
-function openSettings(back){
-  menuBack=back;
-  showMenu('settings');
-}
