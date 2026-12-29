@@ -9,6 +9,7 @@ onChange(){applyVol();persist();applyUi()},
 rows:[
 setRange('배경음','bgm'),
 setRange('효과음','sfx'),
+DPFX.row,
 setSwitch('screen','화면 흔들림','shake'),
 setChoice('control','조이스틱과 버튼','touch',[[0,'자동'],[1,'항상 표시']]),
 setChoice('control','이동 방식','stick',[[0,'방향 버튼'],[1,'조이스틱']]),

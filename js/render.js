@@ -123,10 +123,12 @@ function updateCamera(snap){
   if(snap){cam.x=tx;cam.y=ty;}
   else{cam.x+=(tx-cam.x)*0.1;cam.y+=(ty-cam.y)*0.1;}
 }
+const LQC=[['#1c5cc0','#2f86e8','#6cc0ff','#e4f8ff'],['#1a3a78','#3a78c8','#8ad0ff','#f0fcff'],['#7a1408','#d8421a','#ff9a2a','#ffe98a']],LQF=[],daR=new DPFX.Ribbon(14),pkR=new DPFX.Ribbon(9);
 function drawBg(th,cx,cy){
+  const fxOn=DPFX.on;
   const t=stageIdx,base=176-cy;
   let sky=SKY[t];
-  if(!sky){
+  if(!sky||sky.fx!==fxOn){
     sky=SKY[t]=document.createElement('canvas');
     sky.width=VW*K;sky.height=VH*K;
     const x=sky.getContext('2d');
@@ -134,6 +136,7 @@ function drawBg(th,cx,cy){
     const g=x.createLinearGradient(0,0,0,VH);
     g.addColorStop(0,th.sky[0]);g.addColorStop(1,th.sky[1]);
     x.fillStyle=g;x.fillRect(0,0,VW,VH);
+    sky.fx=fxOn;if(fxOn&&t===0)DPFX.sky(x,VW,VH,.62);
     const v=x.createRadialGradient(VW/2,VH/2,VH*0.45,VW/2,VH/2,Math.max(VW,VH)*0.75);
     v.addColorStop(0,'rgba(0,0,0,0)');
     v.addColorStop(1,'rgba(0,0,0,0.38)');
@@ -141,7 +144,8 @@ function drawBg(th,cx,cy){
   }
   ctx.drawImage(sky,0,0,VW,VH);
   if(t===0){
-    for(let i=0;i<5;i++){
+    if(fxOn){for(let i=0;i<5;i++){const w=78+(i*29)%50,p=VW+w*2;ctx.drawImage(DPFX.cloud(i%3),(((i*113-cx*0.12+frame*0.06*(1+i%2))%p)+p)%p-w,2+(i*23)%44,w,w*0.42);}DPFX.flare(ctx,VW*0.8,20,58,VW*0.45,VH*0.6,0.75);}
+    else for(let i=0;i<5;i++){
       const x=(((i*110-cx*0.12)%550)+550)%550-70;
       const sc=0.6+(i%3)*0.2,f=F.cloud;
       blit(f,x,8+(i*23)%40,f[6]*sc,f[7]*sc);
@@ -156,7 +160,9 @@ function drawBg(th,cx,cy){
     ctx.fillStyle='#1d2668';
     ctx.fillRect(0,base+7,VW,Math.max(0,VH-base-7));
   }else{
+    if(fxOn)for(let i=0;i<3;i++){const w=110+i*30,p=VW+w*2;ctx.globalAlpha=0.55;ctx.drawImage(DPFX.cloud(i,'#9a8cc8','#241a3c'),(((i*149-cx*0.1+frame*0.05)%p)+p)%p-w,6+i*18,w,w*0.42);ctx.globalAlpha=1;}
     spr(F.moon,230,14);
+    DPFX.flare(ctx,238,22,40,VW*0.4,VH*0.6,0.45,'#d8dcff');
     band(ART.bg_far2,cx*0.35,base-114,480,120,0.92);
     ctx.fillStyle='#2e2040';
     ctx.fillRect(0,base+5,VW,Math.max(0,VH-base-5));
@@ -172,6 +178,7 @@ function drawPit(th,cx,cy){
     const x=c*16-cx;
     const w=Math.round(Math.sin((frame+c*8)*0.1)*1.5);
     ctx.drawImage(lq,lx+(c&1)*hw,ly,hw,lh,x,y0+2+w,16,16);
+    if(DPFX.on){const q=LQF[stageIdx]||(LQF[stageIdx]=DPFX.flow(LQC[stageIdx],64,12));ctx.globalAlpha=0.8;ctx.drawImage(q[(frame>>3)%12],(c&3)*16,0,16,11,x,y0+7+w,16,11);ctx.globalAlpha=1;}
   }
 }
 function drawPick(ox,oy){
@@ -271,6 +278,7 @@ function drawEntities(th,cx,cy){
   for(let i=0;i<projs.length;i++){
     const q=projs[i];
     const x=Math.round(q.x-cx),y=Math.round(q.y-cy);
+    DPFX.streak(ctx,x+4,y+4,q.vx||0,q.vy||0,18,7,q.kind==='ice'?'#9fe8ff':'#ffb060',0.7);
     if(q.kind==='rock')spr(F.pr_rock,x,y);
     else if(q.kind==='ice')spr(F.pr_ice,x,y);
     else if(q.kind==='fire')spr(F.pr_fire,x,y,q.vx<0);
@@ -280,6 +288,7 @@ function drawEntities(th,cx,cy){
   for(let i=0;i<fproj.length;i++){
     const q=fproj[i];
     const x=Math.round(q.x-cx),y=Math.round(q.y-cy);
+    DPFX.streak(ctx,x+5,y+5,q.vx||0,q.vy||0,24,9,q.kind==='flare'?'#ffb040':'#9fe8ff',0.8);
     if(q.kind==='flare')spr(F.pr_fire,x,y,q.vx<0);
     else sprRot(F.pr_disc,x+6,y+6,frame*0.35,6,6,1);
   }
@@ -289,6 +298,9 @@ function drawEntities(th,cx,cy){
   }
   const p=player;
   if(!(p.inv>0&&!p.dead&&((p.inv>>2)&1))){
+    if(p.dashT>0||p.pogo)daR.push(p.x+p.w/2,p.y+p.h/2,50);else daR.fade();
+    if(p.atk>0&&!p.pogo){const a=clamp((16-p.atk)/12,0,1)*2.6-0.35;pkR.push(p.x+p.w/2+p.dir*(2+Math.sin(a)*17),p.y+8-Math.cos(a)*17,60);}else pkR.fade();
+    daR.draw(ctx,cx,cy,13,'#8ff0ff',0.55);pkR.draw(ctx,cx,cy,9,'#ffffff',0.7);
     let key='idle';
     if(p.dead)key='jump';
     else if(p.pogo)key='pogo';
@@ -314,6 +326,8 @@ function drawScene(){
   drawTiles(cx,cy);
   drawEntities(th,cx,cy);
   drawBag(cx,cy);
+  if(save.settings.shake&&player)DPFX.rise(shake,6,14,(player.x-cx)/VW,(player.y-cy)/VH);
+  DPFX.radial(ctx,cv);
   drawHud();
 }
 function draw(){
