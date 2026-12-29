@@ -148,6 +148,7 @@ let menuName='',menuBack=null,delArm=-1,focusHint=0,shopScroll=0;
 const MENUS={
   title(){
     panelEl.appendChild(mk('button','mb big','▶  시작하기',()=>showMenu('slots')));
+    panelEl.appendChild(mk('button','mb versus','⚔ 온라인 대전',()=>Match.open()));
     const r=mk('div','row');
     r.appendChild(mk('button','mb half','⚙ 설정',()=>openSettings(()=>showMenu('title'))));
     r.appendChild(mk('button','mb half','🎮 조작법',()=>showMenu('howto')));

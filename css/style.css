@@ -74,4 +74,6 @@ body.menuopen .b,body.menuopen #js{display:none!important}
 #menu.title .mb{border:4px solid #2a1260;border-radius:14px;background:#7a4fe0;box-shadow:0 5px 0 #2a1260}
 #menu.title .mb.big{background:#ff4fa6;box-shadow:0 6px 0 #2a1260;text-shadow:0 2px 0 #2a1260}
 @media (orientation:landscape){#menu.title{justify-content:flex-end;padding-right:4%}#menu.title #panel{width:min(42vw,400px)}}
-#kv{position:fixed;left:0;top:0;width:100%;height:100%;display:none;pointer-events:none;box-sizing:border-box;padding-top:env(safe-area-inset-top);z-index:19
+#kv{position:fixed;left:0;top:0;width:100%;height:100%;display:none;pointer-events:none;box-sizing:border-box;padding-top:env(safe-area-inset-top);z-index:19}
+
+.mb.versus{text-align:center}
