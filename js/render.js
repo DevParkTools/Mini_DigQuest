@@ -319,7 +319,7 @@ function drawEntities(th,cx,cy){
 function drawScene(){
   const th=THEMES[stageIdx];
   let sx=0,sy=0;
-  if(shake>0&&save.settings.shake){sx=((Math.random()*5)|0)-2;sy=((Math.random()*5)|0)-2;}
+  if(shake>0&&save.settings.shake){sx=((Math.random()*3)|0)-1;sy=((Math.random()*3)|0)-1;}
   const cx=Math.round(cam.x)+sx,cy=Math.round(cam.y)+sy;
   drawBg(th,cx,cy);
   drawPit(th,cx,cy);
